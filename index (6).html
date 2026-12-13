@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="نظام متابعة الطلاب وإدارة المخالفات والخصومات المدرسية">
+<title>مدرستي | نظام متابعة الطلاب</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#172235;--muted:#748198;--line:#e5eaf2;--navy:#111d32;--blue:#3478f6;--blue2:#eaf1ff;--green:#159b75;--red:#d94b5b;--amber:#c88722;--shadow:0 12px 36px #2033540d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;font-size:14px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.top{background:linear-gradient(115deg,#101b30,#1b3153);color:#fff;padding:24px max(22px,calc((100% - 1200px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:45px;height:45px;border-radius:14px;background:linear-gradient(145deg,#67a4ff,#366be0);display:grid;place-items:center;font-size:23px;box-shadow:0 8px 20px #0002}.brand h1{font-size:21px;margin:0 0 5px}.brand p{margin:0;color:#b8c9e2;font-size:12px}.top-actions{display:flex;gap:9px;flex-wrap:wrap}
+.container{max-width:1200px;margin:26px auto;padding:0 20px 50px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}.toolbar h2{margin:0;font-size:20px}.toolbar p{margin:6px 0 0;color:var(--muted);font-size:12px}
+.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:700;display:inline-flex;align-items:center;gap:8px;justify-content:center}.btn.primary{background:var(--blue);color:#fff}.btn.dark{background:#243957;color:white}.btn.light{background:#edf2f9;color:#30425f}.btn.danger{background:#fff0f1;color:var(--red)}.btn.small{padding:7px 10px;font-size:12px}.btn:disabled{opacity:.55;cursor:not-allowed}
+.notice{background:#fff8e9;border:1px solid #f3dfb4;color:#7c5a20;padding:12px 15px;border-radius:12px;line-height:1.7;margin-bottom:18px;font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}.stat{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:var(--shadow)}.stat .label{color:var(--muted);font-size:12px}.stat .num{font-size:28px;font-weight:800;margin-top:8px}.stat .sub{font-size:11px;color:var(--muted);margin-top:4px}.stat .num.blue{color:var(--blue)}.stat .num.red{color:var(--red)}.stat .num.green{color:var(--green)}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-bottom:18px}.panel{background:var(--card);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);overflow:hidden}.panel-head{padding:17px 19px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.panel-head h3{margin:0;font-size:15px}.panel-body{padding:18px}.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:13px}.field{display:flex;flex-direction:column;gap:7px;min-width:0}.field label{font-size:12px;color:#52617a;font-weight:700}.field input,.field select,.field textarea,.search{border:1px solid #dce3ed;border-radius:9px;padding:10px 11px;background:#fff;color:var(--ink);outline:none;min-width:0}.field input:focus,.field select:focus,.field textarea:focus,.search:focus{border-color:#7ba5fa;box-shadow:0 0 0 3px #3478f617}.search{width:min(260px,100%)}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:right;color:#78869a;background:#f8fafd;font-size:11px;font-weight:700;padding:12px 14px}td{padding:13px 14px;border-top:1px solid #edf0f5;font-size:12px}tbody tr:hover{background:#fbfcff}.student{display:flex;align-items:center;gap:10px}.avatar{width:34px;height:34px;border-radius:11px;background:#eaf1ff;color:#2767d8;display:grid;place-items:center;font-weight:800}.muted{color:var(--muted)}.score{font-weight:800;color:var(--green)}.score.low{color:var(--red)}.pill{display:inline-block;padding:5px 8px;border-radius:30px;font-size:10px;font-weight:700;background:#e9f8f2;color:#16815f}.pill.warn{background:#fff4e3;color:#a96a12}.pill.bad{background:#ffeff0;color:#c93f50}.empty{text-align:center;color:var(--muted);padding:25px}
+.actions{display:flex;gap:6px}.icon-btn{border:1px solid #e1e7f0;background:#fff;border-radius:8px;padding:6px 8px;color:#47607f;font-size:11px}.icon-btn:hover{background:#edf3ff}
+.history{display:flex;flex-direction:column}.history-item{display:flex;align-items:flex-start;gap:11px;padding:12px 0;border-bottom:1px solid #edf0f5}.history-item:last-child{border-bottom:0}.history-dot{width:9px;height:9px;margin-top:5px;border-radius:50%;background:var(--red);flex:0 0 auto}.history-main{flex:1;min-width:0}.history-main strong{font-size:12px}.history-main p{margin:5px 0;color:var(--muted);font-size:11px;white-space:normal}.deduct{color:var(--red);font-weight:800;font-size:12px;white-space:nowrap}
+.footer{text-align:center;color:#8793a7;font-size:11px;padding:18px}
+dialog{border:0;border-radius:17px;padding:0;width:min(500px,calc(100% - 26px));box-shadow:0 25px 90px #101b3066}dialog::backdrop{background:#0c1728a6;backdrop-filter:blur(3px)}.modal-head{padding:18px 20px;background:#f8faff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modal-head h3{margin:0;font-size:16px}.close{border:0;background:transparent;font-size:22px;color:#64748b}.modal-body{padding:20px;display:grid;gap:13px}.modal-actions{display:flex;gap:9px;justify-content:flex-start;padding:0 20px 20px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{font-size:11px;color:var(--muted);line-height:1.6}
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+@media(max-width:520px){.top{padding:18px}.top-actions{width:100%}.top{flex-wrap:wrap}.top-actions .btn{flex:1}.container{padding:0 12px 35px;margin-top:17px}.stats{gap:9px}.stat{padding:13px}.stat .num{font-size:23px}.toolbar{align-items:flex-start}.toolbar .btn{width:100%}.two{grid-template-columns:1fr}}
+@media print{.top-actions,.toolbar .btn,.filters,.actions,.notice,.footer,button{display:none!important}body{background:#fff}.container{max-width:none;margin:0}.panel,.stat{box-shadow:none;break-inside:avoid}.grid{display:block}.panel{margin-bottom:15px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="logo">م</div><div><h1>مدرستي</h1><p>نظام متابعة الطلاب والسلوك المدرسي</p></div></div>
+  <div class="top-actions">
+    <button class="btn light" id="exportBtn">⬇ تصدير السجل</button>
+    <button class="btn light" onclick="window.print()">🖨 طباعة التقرير</button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="toolbar">
+    <div><h2>لوحة المتابعة</h2><p id="todayText">ملخص متابعة الطلاب</p></div>
+    <button class="btn primary" id="addStudentBtn">＋ إضافة طالب</button>
+  </div>
+
+  <div class="notice">
+    <strong>تنبيه:</strong> هذه نسخة تجريبية للعرض والتجربة. أسماء الطلاب والخصومات افتراضية وقابلة للتعديل. عدّل قيم الخصم بما يتوافق مع لائحة المدرسة واعتماد المسؤول، ولا تستخدم بيانات طلاب حقيقية في هذا النموذج المحلي.
+  </div>
+
+  <section class="stats">
+    <div class="stat"><div class="label">إجمالي الطلاب</div><div class="num blue" id="totalStudents">0</div><div class="sub">في قائمة المتابعة</div></div>
+    <div class="stat"><div class="label">المخالفات المسجلة</div><div class="num" id="totalIncidents">0</div><div class="sub">كل العمليات المسجلة</div></div>
+    <div class="stat"><div class="label">مجموع الدرجات المخصومة</div><div class="num red" id="totalDeductions">0</div><div class="sub">درجة من أرصدة الطلاب</div></div>
+    <div class="stat"><div class="label">طلاب يحتاجون متابعة</div><div class="num green" id="needsFollowup">0</div><div class="sub">رصيدهم أقل من 70 درجة</div></div>
+  </section>
+
+  <section class="grid">
+    <div class="panel">
+      <div class="panel-head"><h3>قائمة الطلاب</h3><input class="search" id="studentSearch" placeholder="ابحث عن طالب..."></div>
+      <div class="table-wrap">
+        <table><thead><tr><th>الطالب</th><th>الفصل</th><th>الرصيد</th><th>الحالة</th><th>إجراء</th></tr></thead>
+        <tbody id="studentsBody"></tbody></table>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h3>تسجيل مخالفة جديدة</h3><span class="pill warn">خصم درجات</span></div>
+      <div class="panel-body">
+        <form id="incidentForm" class="modal-body" style="padding:0">
+          <div class="field"><label for="incidentStudent">اسم الطالب</label><select id="incidentStudent" required></select></div>
+          <div class="field"><label for="incidentType">نوع المخالفة</label><select id="incidentType" required></select></div>
+          <div class="two">
+            <div class="field"><label for="incidentPoints">عدد الدرجات المخصومة</label><input id="incidentPoints" type="number" min="0" max="100" value="2" required></div>
+            <div class="field"><label for="incidentDate">التاريخ</label><input id="incidentDate" type="date" required></div>
+          </div>
+          <div class="field"><label for="incidentNote">ملاحظات (اختياري)</label><input id="incidentNote" maxlength="120" placeholder="اكتب ملاحظة مختصرة"></div>
+          <button class="btn primary" type="submit">✓ تسجيل الخصم</button>
+          <div class="hint">يمكن تعديل قيمة الخصم قبل التسجيل. لا يمكن أن يقل رصيد الطالب عن صفر.</div>
+          <div id="formMessage" class="hint" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h3>سجل المخالفات والخصومات</h3><span class="muted" id="historyCount">0 سجل</span></div>
+    <div class="panel-body"><div class="history" id="historyList"></div></div>
+  </section>
+  <div class="footer">مدرستي — نموذج تجريبي لإدارة متابعة الطلاب • تُحفظ البيانات على هذا الجهاز والمتصفح فقط</div>
+</main>
+
+<dialog id="studentDialog">
+  <form id="studentForm">
+    <div class="modal-head"><h3>إضافة طالب جديد</h3><button type="button" class="close" data-close="studentDialog">×</button></div>
+    <div class="modal-body">
+      <div class="field"><label for="newStudentName">اسم الطالب</label><input id="newStudentName" maxlength="60" required placeholder="اكتب اسم الطالب"></div>
+      <div class="field"><label for="newStudentClass">الفصل</label><input id="newStudentClass" maxlength="20" required placeholder="مثال: 1/أ"></div>
+      <p class="hint">سيبدأ رصيد الطالب من 100 درجة.</p>
+    </div>
+    <div class="modal-actions"><button class="btn primary" type="submit">حفظ الطالب</button><button class="btn light" type="button" data-close="studentDialog">إلغاء</button></div>
+  </form>
+</dialog>
+
+<dialog id="studentDetailsDialog">
+  <div class="modal-head"><h3 id="detailsTitle">تفاصيل الطالب</h3><button type="button" class="close" data-close="studentDetailsDialog">×</button></div>
+  <div class="modal-body" id="detailsBody"></div>
+  <div class="modal-actions"><button class="btn light" type="button" data-close="studentDetailsDialog">إغلاق</button></div>
+</dialog>
+
+<script>
+(() => {
+  const STORAGE_KEY = "madrasati_student_tracker_v1";
+  const rules = [
+    ["التأخر عن الحصة",2],["عدم إحضار الكتاب",2],["النوم أثناء الحصة",3],
+    ["الغياب بدون عذر",5],["الهروب من الحصة",8],["إزعاج الفصل",3],
+    ["عدم أداء الواجب",2],["عدم الالتزام بتعليمات المعلم",2],["مخالفة أخرى",1]
+  ];
+  const sampleStudents = [
+    ["أحمد العتيبي","1/أ"],["محمد القحطاني","1/أ"],["فيصل الحربي","1/أ"],
+    ["عبدالله الشهري","1/ب"],["خالد المطيري","1/ب"],["سعد الدوسري","1/ب"],
+    ["تركي الغامدي","2/أ"],["نواف الزهراني","2/أ"],["عمر السبيعي","2/أ"],
+    ["عبدالعزيز العنزي","2/ب"],["ماجد الشمري","2/ب"],["راكان المالكي","2/ب"]
+  ];
+  const $ = id => document.getElementById(id);
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const today = new Date();
+  const dateValue = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
+  let state;
+  try { state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null"); } catch { state = null; }
+  if (!state || !Array.isArray(state.students) || !Array.isArray(state.incidents)) {
+    state = {students:sampleStudents.map((s,i)=>({id:"s"+(i+1),name:s[0],room:s[1],score:100})),incidents:[]};
+    save();
+  }
+  function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}
+  $("todayText").textContent = "تاريخ اليوم: " + today.toLocaleDateString("ar-SA",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+  $("incidentDate").value = dateValue;
+  $("incidentType").innerHTML = rules.map((r,i)=>`<option value="${i}">${esc(r[0])} — خصم ${r[1]}</option>`).join("");
+  $("incidentType").addEventListener("change",()=>{$("incidentPoints").value=rules[Number($("incidentType").value)][1];});
+  function render(){
+    $("totalStudents").textContent=state.students.length;
+    $("totalIncidents").textContent=state.incidents.length;
+    $("totalDeductions").textContent=state.incidents.reduce((a,x)=>a+x.points,0);
+    $("needsFollowup").textContent=state.students.filter(s=>s.score<70).length;
+    const term=$("studentSearch").value.trim().toLowerCase();
+    const students=state.students.filter(s=>(s.name+" "+s.room).toLowerCase().includes(term));
+    $("studentsBody").innerHTML=students.length?students.map(s=>{
+      const status=s.score>=85?'<span class="pill">ممتاز</span>':s.score>=70?'<span class="pill warn">يحتاج انتباهاً</span>':'<span class="pill bad">يحتاج متابعة</span>';
+      return `<tr><td><div class="student"><div class="avatar">${esc(s.name.slice(0,1))}</div><strong>${esc(s.name)}</strong></div></td><td>${esc(s.room)}</td><td><span class="score ${s.score<70?'low':''}">${s.score} / 100</span></td><td>${status}</td><td><div class="actions"><button class="icon-btn" data-view="${esc(s.id)}">عرض</button><button class="icon-btn" data-deduct="${esc(s.id)}">خصم</button></div></td></tr>`;
+    }).join(""):'<tr><td colspan="5" class="empty">لا توجد نتائج مطابقة.</td></tr>';
+    const studentOptions=state.students.map(s=>`<option value="${esc(s.id)}">${esc(s.name)} — ${esc(s.room)}</option>`).join("");
+    $("incidentStudent").innerHTML=studentOptions || '<option value="">أضف طالباً أولاً</option>';
+    const items=[...state.incidents].sort((a,b)=>b.created-b.created);
+    $("historyCount").textContent=items.length+" سجل";
+    $("historyList").innerHTML=items.length?items.slice(0,40).map(x=>`<div class="history-item"><div class="history-dot"></div><div class="history-main"><strong>${esc(x.studentName)} — ${esc(x.type)}</strong><p>${esc(x.date)}${x.note?" • "+esc(x.note):""}</p></div><span class="deduct">−${x.points}</span><button class="icon-btn" data-undo="${esc(x.id)}" title="إلغاء الخصم">تراجع</button></div>`).join(""):'<div class="empty">لا توجد مخالفات مسجلة حتى الآن.</div>';
+    $("incidentForm").querySelector("button[type=submit]").disabled=state.students.length===0;
+  }
+  $("studentSearch").addEventListener("input",render);
+  $("addStudentBtn").addEventListener("click",()=>{$("studentDialog").showModal();$("newStudentName").focus();});
+  $("studentForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    const name=$("newStudentName").value.trim(), room=$("newStudentClass").value.trim();
+    if(!name||!room)return;
+    if(state.students.some(s=>s.name===name&&s.room===room)){alert("هذا الطالب موجود بالفعل في القائمة.");return;}
+    state.students.push({id:"s"+Date.now(),name,room,score:100});save();render();$("studentForm").reset();$("studentDialog").close();
+  });
+  $("incidentForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    const student=state.students.find(s=>s.id===$("incidentStudent").value);
+    const points=Number($("incidentPoints").value);
+    if(!student){alert("أضف طالباً أولاً.");return;}
+    if(!Number.isFinite(points)||points<0||points>100){alert("أدخل خصماً من 0 إلى 100.");return;}
+    if(points>student.score){alert("قيمة الخصم أكبر من رصيد الطالب الحالي ("+student.score+").");return;}
+    const type=rules[Number($("incidentType").value)][0], date=$("incidentDate").value||dateValue;
+    student.score=Math.max(0,student.score-points);
+    state.incidents.push({id:"i"+Date.now(),studentId:student.id,studentName:student.name,type,points,date,note:$("incidentNote").value.trim(),created:Date.now()});
+    save();render();$("incidentNote").value="";$("formMessage").textContent="تم تسجيل الخصم بنجاح.";
+    setTimeout(()=>$("formMessage").textContent="",2600);
+  });
+  document.addEventListener("click",e=>{
+    const close=e.target.closest("[data-close]");
+    if(close){$(close.dataset.close).close();return;}
+    const view=e.target.closest("[data-view]");
+    if(view){showDetails(view.dataset.view);return;}
+    const deduct=e.target.closest("[data-deduct]");
+    if(deduct){$("incidentStudent").value=deduct.dataset.deduct;$("incidentType").focus();$("incidentForm").scrollIntoView({behavior:"smooth",block:"center"});return;}
+    const undo=e.target.closest("[data-undo]");
+    if(undo){
+      const idx=state.incidents.findIndex(x=>x.id===undo.dataset.undo);
+      if(idx<0)return;
+      if(!confirm("هل تريد إلغاء هذا الخصم وإعادة الدرجات للطالب؟"))return;
+      const item=state.incidents[idx], student=state.students.find(s=>s.id===item.studentId);
+      if(student)student.score=Math.min(100,student.score+item.points);
+      state.incidents.splice(idx,1);save();render();
+    }
+  });
+  function showDetails(id){
+    const s=state.students.find(x=>x.id===id);if(!s)return;
+    const history=state.incidents.filter(x=>x.studentId===id).sort((a,b)=>b.created-a.created);
+    $("detailsTitle").textContent="ملف الطالب: "+s.name;
+    $("detailsBody").innerHTML=`<div class="two"><div class="stat"><div class="label">الفصل</div><div class="num" style="font-size:20px">${esc(s.room)}</div></div><div class="stat"><div class="label">الرصيد الحالي</div><div class="num ${s.score<70?'red':'green'}" style="font-size:20px">${s.score} / 100</div></div></div><strong>سجل الطالب</strong>${history.length?history.map(x=>`<div class="history-item"><div class="history-dot"></div><div class="history-main"><strong>${esc(x.type)}</strong><p>${esc(x.date)}${x.note?" • "+esc(x.note):""}</p></div><span class="deduct">−${x.points}</span></div>`).join(""):'<p class="hint">لا توجد مخالفات مسجلة لهذا الطالب.</p>'}`;
+    $("studentDetailsDialog").showModal();
+  }
+  $("exportBtn").addEventListener("click",()=>{
+    const rows=[["اسم الطالب","الفصل","الرصيد الحالي","نوع المخالفة","الخصم","التاريخ","ملاحظات"]];
+    state.incidents.forEach(x=>{const s=state.students.find(y=>y.id===x.studentId);rows.push([x.studentName,s?.room||"",s?.score??"",x.type,x.points,x.date,x.note||""]);});
+    if(state.incidents.length===0)state.students.forEach(s=>rows.push([s.name,s.room,s.score,"","","",""]));
+    const csv="\uFEFF"+rows.map(row=>row.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
+    const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="سجل-متابعة-الطلاب.csv";a.click();URL.revokeObjectURL(a.href);
+  });
+  render();
+})();
+</script>
+</body>
+</html>
